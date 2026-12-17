@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>AI授業ノート要約アプリ</title>
+         <meta charset="utf-8" />
+         <link rel="stylesheet" href="style.css" />
+    </head>
+     <body>
+        <h1>AI授業ノート要約</h1>
+        <div id="WhiteCard">
+            <h2>授業ノート要約</h2>  
+            <p>要約したいノートを入力してください</p>
+            <textarea rows="20" cols="40" placeholder="ここに授業内容を入力してください" id="text"></textarea>
+            <div class="action">
+            <button type="button" id="button">要約する</button>
+            </div>
+        </div>
+        <div id="WhiteCard">
+            <h2>要約結果</h2>  
+            <div id="result">
+                <p>ここにようやく結果が表示されます</p>
+                <ul>
+                    <li>
+                    重要事項がここに入ります
+                    </li>
+                </ul>
+            </div>
+         </div>
+         <script src="script.js"></script>
+    </body>
+    
+</html>

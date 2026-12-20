@@ -16,7 +16,10 @@ app.post("/summarize", async (req, res) => {
         },
         body: JSON.stringify({
             model:"openai/gpt-oss-120b",
-            messages: [{ role: "user", content: "こんにちは" }]
+            messages: [
+                {role:"system",content:"あなたは授業ノートの内容を要約をします。授業ノートの内容を「概要」と「重要事項」に分けて、重要事項は箇条書きでまとめてください。日本語で書いてください。"
+                },
+                { role: "user", content: `${req.body.content}` }]
         })
         
     });

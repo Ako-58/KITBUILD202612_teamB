@@ -22,8 +22,30 @@ button.addEventListener("click",function(){
     })
         .then(response=>response.json())
         .then(data=>{
-            result.textContent=data.content
-            console.log(data.content)
-        });
-})
+           console.log(data);
+           result.textContent="";
+            
+            // 「概要」の見出しと本文（<p>）
+            const summaryHeading=document.createElement("h3");
+            summaryHeading.textContent="概要";
+            result.appendChild(summaryHeading);
 
+            const summaryP=document.createElement("p");
+            summaryP.textContent=data.summary
+            result.appendChild(summaryP);
+
+            // 「重要事項」の見出しと箇条書き（<ul> と <li>）
+            const keyPoints=document.createElement("h3");
+            keyPoints.textContent="重要事項";
+            result.appendChild(keyPoints);
+
+            const ul = document.createElement("ul");
+            data.keyPoints.forEach((item) => {
+                const li = document.createElement("li");
+                li.textContent = item;
+                ul.appendChild(li);
+            });
+                result.appendChild(ul);
+        });
+ 
+        });

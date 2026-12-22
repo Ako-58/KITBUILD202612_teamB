@@ -8,9 +8,15 @@ console.log(text)
 
 button.addEventListener("click",function(){
     if (text.value.trim()===""){
-        console.log("内容を入力してください")
+        result.textContent="内容を入力してください";
+        console.log("内容を入力してください");
         return;
     }
+
+    result.textContent="要約中...";
+    button.disabled=true;
+    button.textContent="要約中...";
+
     console.log("送信しました。")
    // console.log(text.value)
     //result.textContent=text.value
@@ -23,8 +29,15 @@ button.addEventListener("click",function(){
         .then(response=>response.json())
         .then(data=>{
            console.log(data);
-           result.textContent="";
+            result.textContent="";
             
+            // サーバーから { error: "..." } が返ってきたら表示して終了する
+            if (data.error){
+                result.textContent=data.error
+                return;
+            }
+
+
             // 「概要」の見出しと本文（<p>）
             const summaryHeading=document.createElement("h3");
             summaryHeading.textContent="概要";
@@ -46,6 +59,15 @@ button.addEventListener("click",function(){
                 ul.appendChild(li);
             });
                 result.appendChild(ul);
-        });
+        })
+             .catch(error=>{
+                console.log("通信エラー:", error);
+                result.textContent="サーバーとの通信に失敗しました。しばらくしてからもう一度試してください"
+            })
+            .finally(()=>{
+                button.disabled=false;
+                button.textContent="要約する";
+            });
+});
  
-        });
+

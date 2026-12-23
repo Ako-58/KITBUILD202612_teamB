@@ -31,7 +31,7 @@ app.post("/summarize", async (req, res) => {
         }
 
         const data = await response.json();
-        console.log(data);
+        //console.log(data);
 
         const answer = data.choices?.[0]?.message?.content;
 
@@ -42,15 +42,15 @@ app.post("/summarize", async (req, res) => {
 
         try {
             const parsed = JSON.parse(answer);
-            console.log(parsed.summary);//
-            console.log(parsed.keyPoints)
+            //console.log(parsed.summary);//
+            //console.log(parsed.keyPoints)
             res.json(parsed)
         }
         catch (error) {
             console.log("JSONの変換に失敗しました", error);
             res.status(500).json({ error: "要約結果の読み取りに失敗しました" })
         }
-        console.log(answer)
+        //console.log(answer)
 
     } catch (error) {
         console.log("通信またはサーバーエラー:", error);
@@ -59,7 +59,7 @@ app.post("/summarize", async (req, res) => {
 
 });
 
-app.listen(PORT, "0,0,0,0", () => {
+app.listen(PORT, "0.0.0.0", () => {
     console.log(`Server running on port ${PORT}`);
 });
 

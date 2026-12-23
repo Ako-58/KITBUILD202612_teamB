@@ -29,7 +29,7 @@ button{
     color: rgb(0, 0, 0);
 
 }
-#WhiteCard{
+.note-box{
     background-color: white;
     max-width: fit-content;
     background-color: white;
@@ -51,10 +51,26 @@ h2{
     margin-top: 0;
 }
 
-p{
+h3{
     font-size: 14px;
+    margin-top: 0;
 }
 
-li{font-size: 13px;
+p{
+    font-size: 15px;
 }
+
+ul{
+    font-size: 15px;
+    margin-top: 0;
+}
+
+li{font-size: 14px;
+}
+
+#button:disabled{
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
  

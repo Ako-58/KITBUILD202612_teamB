@@ -10,6 +10,11 @@
         <div class="note-box">
             <h2>授業ノート要約</h2>  
             <p>要約したいノートを入力してください</p>
+            <div class="file-upload">
+                <label for="fileInput">テキストファイル（.txt）から読み込む:</label>
+                <input type="file" id="fileInput" accept=".txt,text/plain">
+                <p id="fileStatus"></p>
+            </div>
             <textarea rows="20" cols="40" placeholder="ここに授業内容を入力してください" id="text"></textarea>
             <div class="action">
             <button type="button" id="button">要約する</button>

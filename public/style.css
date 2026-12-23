@@ -73,4 +73,15 @@ li{font-size: 14px;
     cursor: not-allowed;
 }
 
+.file-upload{
+    margin-top: 12px;
+    font-size: 0.9rem;
+}
+
+#fileStatus{
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+}
+
+
  

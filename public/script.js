@@ -69,5 +69,46 @@ button.addEventListener("click",function(){
                 button.textContent="要約する";
             });
 });
+
+const fileInput=document.getElementById("fileInput");
+const fileStatus = document.getElementById("fileStatus");
  
+fileInput.addEventListener("change", async()=>{
+    const file=fileInput.files[0];
+    if(!file) return;
+
+    // 1. .txt ファイルかチェック
+    const isTxt=file.name.toLowerCase().endsWith(".txt")||file.type==="text/plain";
+    if(!isTxt){
+        fileStatus.textContent=".txtファイルを選択してください";
+        fileInput.value="";
+        return;
+    }
+
+    // 2. サイズ上限チェック（50KBまで
+    const MAX_SIZE=50*1024;
+    if(file.size>MAX_SIZE){
+        fileStatus.textContent="ファイルサイズが大きすぎます（50KB以下にしてください）";
+        fileInput.value="";
+        return;
+    }
+
+    try{
+        const content=await file.text();
+        // 3. 中身が空でないかチェック
+        if(content.trim()===""){
+            fileStatus.textContent="ファイルの中身が空です";
+            return;
+        }
+        // 入力欄に反映
+        text.value=content;
+        fileStatus.textContent=`読み込みました: ${file.name}`;
+    } catch(error){
+        console.error("ファイル読み込みエラー:", error);
+        fileStatus.textContent="ファイルの読み込みに失敗しました";
+    }finally{
+        // 同じファイルをもう一度選び直せるようにリセット
+        fileInput.value = "";
+    }
+})
 

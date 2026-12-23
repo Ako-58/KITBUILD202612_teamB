@@ -17,12 +17,9 @@ button{
     color: #ffffff;            
     padding: 12px 24px;        
     border-radius: 8px;
-    border: none;   
+    border: none; 
 }
 
-.action{
-    text-align: right;
-}
 
 #result{
     
@@ -30,8 +27,6 @@ button{
 
 }
 .note-box{
-    background-color: white;
-    max-width: fit-content;
     background-color: white;
     max-width: 1000px;
     margin: 0 auto 16px;   /* 上は0・左右は中央寄せ・下に16pxのすき間 */
@@ -68,7 +63,7 @@ ul{
 li{font-size: 14px;
 }
 
-#button:disabled{
+button:disabled{
     opacity: 0.6;
     cursor: not-allowed;
 }
@@ -78,10 +73,32 @@ li{font-size: 14px;
     font-size: 0.9rem;
 }
 
-#fileStatus{
+#fileStatus,
+#charCount,
+#copyStatus{
     margin: 4px 0 0;
     font-size: 0.85rem;
 }
+
+#charCount {
+    text-align: right;
+}
+
+.action {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    justify-content: flex-end;
+}
+
+.copy-area {
+    display: flex;
+    flex-direction: column;  
+    align-items: flex-end;
+    margin-top: 10px;
+}
+
+
 
 
  

@@ -16,8 +16,10 @@
                 <p id="fileStatus"></p>
             </div>
             <textarea rows="20" cols="40" placeholder="ここに授業内容を入力してください" id="text"></textarea>
+            <p id="carCount">0 文字</p>
             <div class="action">
             <button type="button" id="button">要約する</button>
+            <button type="button" id="clearButton">クリア</button>
             </div>
         </div>
         <div class="note-box">
@@ -30,6 +32,10 @@
                     </li>
                 </ul>
             </div>
+
+            <div class="copy-area">
+                <button type="button" id="copyButton" disabled>結果をコピー</button>
+                <p id="copyStatus"></p>
          </div>
          <script src="script.js"></script>
     </body>

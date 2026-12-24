@@ -1,7 +1,0 @@
-#APIキーを書くファイル
-.env
-#学習ログ、会話ログ
-docs/learning-log/
-docs/ai-logs/
-#外部の部品
-node_modules/
